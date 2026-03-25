@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Szybka Naprawa AGD Lublin | Rafał Baran</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .hero-gradient { 
+            background: linear-gradient(rgba(20, 80, 20, 0.85), rgba(10, 50, 10, 0.95)), 
+            url('https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'); 
+            background-size: cover; 
+            background-position: center; 
+        }
+        .service-card { overflow: hidden; position: relative; background: white; transition: all 0.3s ease; }
+        .service-info { 
+            position: absolute; 
+            bottom: -100%; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(0, 0, 0, 0.95); 
+            color: white; 
+            padding: 1.5rem; 
+            transition: bottom 0.4s ease; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .service-card:hover .service-info { bottom: 0; }
+        .service-card:hover { transform: translateY(-5px); }
+        .img-container { height: 100%; width: 100%; display: flex; align-items: center; justify-content: center; padding: 10px; }
+        .service-card img { max-height: 150px; max-width: 100%; object-fit: contain; }
+        
+        .brand-logo { transition: all 0.3s ease; max-height: 55px; width: auto; object-fit: contain; }
+        .brand-logo:hover { transform: scale(1.1); }
+
+        .review-content { max-height: 80px; overflow: hidden; transition: max-height 0.5s ease; }
+        .review-content.expanded { max-height: 1000px; }
+
+        .floating-call {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background-color: #dc2626;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            z-index: 9999;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .floating-call:hover { transform: scale(1.1); background-color: #15803d; }
+        .floating-call .animate-ping {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #dc2626;
+            border-radius: 50%;
+            opacity: 0.75;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-slate-900 overflow-x-hidden">
+
+    <a href="tel:519865450" class="floating-call">
+        <span class="animate-ping"></span>
+        <i class="fas fa-phone"></i>
+    </a>
+
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-sm border-b-2 border-green-600">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex justify-between items-center">
+            <div class="font-black text-xl md:text-2xl tracking-tighter uppercase">
+                <span class="text-green-700">LUBLIN</span><span class="text-red-600">SERWIS</span><span class="text-green-800">AGD</span>
+            </div>
+            <div class="hidden md:flex space-x-8 font-bold text-green-900 uppercase text-sm">
+                <a href="#home" class="hover:text-red-600 transition">Start</a>
+                <a href="#services" class="hover:text-red-600 transition">Specjalizacje</a>
+                <a href="#about" class="hover:text-red-600 transition">O nas</a>
+                <a href="#contact" class="hover:text-red-600 transition">Kontakt</a>
+                <a href="#faq" class="hover:text-red-600 transition">FAQ</a>
+            </div>
+            <a href="tel:519865450" class="bg-red-600 text-white px-5 py-2 rounded-full font-bold hover:bg-green-700 transition animate-pulse text-sm md:text-base">
+                <i class="fas fa-phone mr-2"></i>519 865 450
+            </a>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-gradient h-screen flex items-center pt-20">
+        <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+            <div class="text-white">
+                <div class="inline-block bg-green-500 text-white px-4 py-1 rounded-md font-bold mb-4 italic text-sm">
+                    <i class="fas fa-star mr-2 text-yellow-300"></i>4,8/5 Gwarancja Satysfakcji
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-black leading-tight mb-6 uppercase tracking-tight">
+                    Szybka Naprawa AGD<br> z Dojazdem do Klienta -<span class="text-green-400"> Lublin i okolice</span>
+                </h1>
+                <div class="mb-8">
+                    <a href="tel:519865450" class="inline-flex items-center bg-red-600 text-white px-10 py-4 rounded-xl font-black uppercase text-xl md:text-2xl shadow-2xl hover:bg-white hover:text-red-600 transition animate-pulse border-2 border-transparent hover:border-red-600">
+                        <i class="fas fa-phone-alt mr-3 text-3xl"></i> Zadzwoń: 519 865 450
+                    </a>
+                </div>
+            </div>
+            <div class="hidden md:block">
+                <img src="https://images.pexels.com/photos/5591581/pexels-photo-5591581.jpeg?auto=compress&cs=tinysrgb&w=800" class="rounded-3xl border-8 border-white/20 shadow-2xl h-[500px] w-full object-cover">
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-4xl font-black text-green-900 mb-16 underline decoration-red-600 underline-offset-8 uppercase text-center">Specjalizacje</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-10 text-center">
+                <div class="service-card rounded-2xl shadow-xl aspect-square border">
+                    <div class="img-container"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0w8497s2wXAhgPpiXlnNPYsFZIJTzYjTIlg&s"></div>
+                    <div class="absolute bottom-0 left-0 bg-green-900/90 text-white w-full p-3 font-bold text-sm uppercase">Pralki</div>
+                    <div class="service-info rounded-2xl">
+                        <p class="font-bold text-red-500 mb-3 uppercase text-sm tracking-widest">Zakres prac:</p>
+                        <ul class="text-xs md:text-sm text-left space-y-2 font-medium">
+                            <li>• Wymiana łożysk</li>
+                            <li>• Naprawa modułów</li>
+                            <li>• Wymiana grzałek</li>
+                            <li>• Pompy odpływowe</li>
+                            <li>• Naprawa programatorów</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-card rounded-2xl shadow-xl aspect-square border">
+                    <div class="img-container"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-XRODrdBq1qHnaDjHae8f9lzuNrg1SwSI1w&s"></div>
+                    <div class="absolute bottom-0 left-0 bg-green-900/90 text-white w-full p-3 font-bold text-sm uppercase">Zmywarki</div>
+                    <div class="service-info rounded-2xl">
+                        <p class="font-bold text-red-500 mb-3 uppercase text-sm tracking-widest">Zakres prac:</p>
+                        <ul class="text-xs md:text-sm text-left space-y-2 font-medium">
+                            <li>• Pompy myjące i odpływowe</li>
+                            <li>• Usuwanie wycieków wody</li>
+                            <li>• Ramiona spryskiwaczy</li>
+                            <li>• Naprawa programatorów</li>
+                            <li>• Wymiana elektrozaworów</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-card rounded-2xl shadow-xl aspect-square border">
+                    <div class="img-container"><img src="https://png.pngtree.com/png-vector/20240202/ourmid/pngtree-refrigerator-illustration-3d-png-image_11588865.png"></div>
+                    <div class="absolute bottom-0 left-0 bg-green-900/90 text-white w-full p-3 font-bold text-sm uppercase">Lodówki</div>
+                    <div class="service-info rounded-2xl">
+                        <p class="font-bold text-red-500 mb-3 uppercase text-sm tracking-widest">Zakres prac:</p>
+                        <ul class="text-xs md:text-sm text-left space-y-2 font-medium">
+                            <li>• Napełnianie gazem (czynnik)</li>
+                            <li>• Wymiana agregatów i sprężarek</li>
+                            <li>• Naprawa systemów No-Frost</li>
+                            <li>• Wymiana termostatów</li>
+                            <li>• Uszczelnianie układów</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-card rounded-2xl shadow-xl aspect-square border">
+                    <div class="img-container"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4Q_16iEQVqVRuhu-ZE_flpkQt3OwdvxoR0w&s"></div>
+                    <div class="absolute bottom-0 left-0 bg-green-900/90 text-white w-full p-3 font-bold text-sm uppercase">Suszarki</div>
+                    <div class="service-info rounded-2xl">
+                        <p class="font-bold text-red-500 mb-3 uppercase text-sm tracking-widest">Zakres prac:</p>
+                        <ul class="text-xs md:text-sm text-left space-y-2 font-medium">
+                            <li>• Czyszczenie układów drożności</li>
+                            <li>• Wymiana pasków napędowych</li>
+                            <li>• Naprawa pomp ciepła</li>
+                            <li>• Czujniki temperatury NTC</li>
+                            <li>• Regeneracja silników</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-card rounded-2xl shadow-xl aspect-square border">
+                    <div class="img-container"><img src="https://png.pngtree.com/png-clipart/20240709/original/pngtree-high-quality-electric-oven-illustrations-png-image_15526085.png"></div>
+                    <div class="absolute bottom-0 left-0 bg-green-900/90 text-white w-full p-3 font-bold text-sm uppercase">Piekarniki</div>
+                    <div class="service-info rounded-2xl">
+                        <p class="font-bold text-red-500 mb-3 uppercase text-sm tracking-widest">Zakres prac:</p>
+                        <ul class="text-xs md:text-sm text-left space-y-2 font-medium">
+                            <li>• Wymiana grzałek (góra/dół)</li>
+                            <li>• Naprawa termoobiegu</li>
+                            <li>• Przełączniki funkcji</li>
+                            <li>• Uszczelki i zawiasy drzwi</li>
+                            <li>• Wymiana modułów sterujących</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-card rounded-2xl shadow-xl aspect-square border">
+                    <div class="img-container"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOchkKoggxIfJ8N4EDYRxAyfmIsKN_s-JymQ&s"></div>
+                    <div class="absolute bottom-0 left-0 bg-green-900/90 text-white w-full p-3 font-bold text-sm uppercase">Indukcje</div>
+                    <div class="service-info rounded-2xl">
+                        <p class="font-bold text-red-500 mb-3 uppercase text-sm tracking-widest">Zakres prac:</p>
+                        <ul class="text-xs md:text-sm text-left space-y-2 font-medium">
+                            <li>• Naprawa elektroniki mocy</li>
+                            <li>• Wymiana uszkodzonych pól</li>
+                            <li>• Pierwsze podłączenia SEP</li>
+                            <li>• Usuwanie błędów systemowych</li>
+                            <li>• Wymiana paneli dotykowych</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-white border-b">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-xl font-black text-green-900 mb-8 uppercase tracking-widest italic">Obsługiwane marki</h2>
+            <div class="flex flex-wrap justify-center items-center gap-8 md:gap-12 opacity-90">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqMZEo_vJUHoJsEHWIu2qcl57Q2gRbuIH8Nw&s" class="brand-logo" alt="Samsung">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Whirlpool_Corporation_Logo_%28as_of_2017%29.svg" class="brand-logo" alt="Whirlpool">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwx5pgn_KIPKcJiAS-z2aEJrlX2n2AmS5FNQ&s" class="brand-logo h-20" alt="Bosch">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUWEvYE2twUPnUub6OGAXSGLRL0nRL66HbVQ&s" class="brand-logo" alt="Beko">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/ac/Amica_Wronki_%28Unternehmen%29_logo.svg" class="brand-logo" alt="Amica">
+                <img src="https://1000logos.net/wp-content/uploads/2018/02/Electrolux-logo.jpg" class="brand-logo" alt="Electrolux">
+                <img src="https://1000logos.net/wp-content/uploads/2021/05/Indesit-logo.png" class="brand-logo" alt="Indesit">
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 bg-green-900 text-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-4xl font-black mb-16 uppercase tracking-tight text-center">Serwis AGD <br><span class="text-red-500 underline decoration-white italic text-5xl">Rafał Baran</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-slate-900 mb-16">
+                <div class="bg-white p-6 rounded-2xl border-t-4 border-red-600 text-center"><img src="https://png.pngtree.com/element_our/png/20180926/car-silhouette-vector-sport-car-silhouette-vector-png_113092.jpg" class="h-16 mx-auto mb-4"><p class="font-bold uppercase text-green-900 text-sm">Szybki dojazd</p></div>
+                <div class="bg-white p-6 rounded-2xl border-t-4 border-red-600 text-center"><img src="https://cdn-icons-png.freepik.com/256/8317/8317774.png?semt=ais_white_label" class="h-16 mx-auto mb-4"><p class="font-bold uppercase text-green-900 text-sm">Naprawa na miejscu</p></div>
+                <div class="bg-white p-6 rounded-2xl border-t-4 border-red-600 text-center"><div class="flex justify-center gap-2 mb-4"><img src="https://sep.gliwice.pl/images/zdjecia/seplogo2_b_300.gif" class="h-12"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMugu9kJibpcL3sY6lltbtEIrHRTPoom5C6w&s" class="h-12"></div><p class="font-bold uppercase text-green-900 text-sm">Uprawnienia SEP i F-Gazy</p></div>
+                <div class="bg-white p-6 rounded-2xl border-t-4 border-red-600 text-center"><img src="https://png.pngtree.com/element_our/20190531/ourlarge/pngtree-flat-calendar-image_1287503.jpg" class="h-16 mx-auto mb-4" style="mix-blend-mode: multiply;"><p class="font-bold uppercase text-green-900 text-sm">Ekspresowe Terminy</p></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-start">
+                <div class="bg-white p-10 rounded-3xl shadow-2xl text-slate-900 border-b-8 border-red-600 text-center">
+                    <i class="fas fa-map-marked-alt text-5xl text-red-600 mb-6"></i>
+                    <h3 class="text-2xl font-black uppercase mb-6 text-green-900 italic">Obszar Działania</h3>
+                    <div class="grid grid-cols-2 gap-2 text-xs md:text-sm uppercase font-black text-green-800">
+                        <span>Niedrzwica Duża</span><span>Świdnik</span><span>Konopnica</span><span>Jabłonna</span>
+                        <span>Wilkołaz</span><span>Strzyżewice</span><span>Kraśnik</span><span>Bychawa</span>
+                        <span class="col-span-2 text-red-600 text-lg mt-2">Lublin</span>
+                    </div>
+                </div>
+                <div class="bg-white/10 p-8 rounded-3xl border border-white/20">
+                    <h3 class="text-xl font-black uppercase mb-6 text-white"><i class="fas fa-comment-dots text-red-500 mr-2"></i>Opinie</h3>
+                    <div class="space-y-6">
+                        <div class="bg-white p-4 rounded-xl text-slate-900">
+                            <p class="font-black text-red-600 text-sm">hondi. i</p>
+                            <p class="text-[10px] text-gray-500 mb-2 uppercase font-bold">Lokalny przewodnik (3 tyg. temu)</p>
+                            <div class="review-content text-sm leading-relaxed italic" id="rev1">
+                                Z pełnym przekonaniem polecam usługi tego Pana! Naprawa zmywarki przebiegła sprawnie, profesjonalnie i w bardzo miłej atmosferze. Pan wykazał się ogromną wiedzą, doświadczeniem oraz zaangażowaniem. Szybko zdiagnozował problem i skutecznie go usunął, a przy tym wszystko dokładnie wyjaśnił. Rzadko spotyka się dziś tak solidnych i uczciwych fachowców.
+                            </div>
+                            <button onclick="toggleReview('rev1', this)" class="text-red-600 font-black text-[10px] uppercase mt-2 border-b border-red-200">Rozwiń +</button>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl text-slate-900">
+                            <p class="font-black text-red-600 text-sm">Reter24</p>
+                            <p class="text-[10px] text-gray-500 mb-2 uppercase font-bold">Opinia Google (1 mies. temu)</p>
+                            <div class="review-content text-sm leading-relaxed italic" id="rev2">
+                                Serwis AGD w Lublinie to fachowa i skuteczna pomoc przy naprawie sprzętu domowego. Szybka diagnoza i uczciwe podejście sprawiają, że można na nim polegać. Polecam każdemu, kto szuka rzetelnego fachowca w okolicy!
+                            </div>
+                            <button onclick="toggleReview('rev2', this)" class="text-red-600 font-black text-[10px] uppercase mt-2 border-b border-red-200">Rozwiń +</button>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl text-slate-900">
+                            <p class="font-black text-red-600 text-sm">Małgorzata Kowalska</p>
+                            <p class="text-[10px] text-gray-500 mb-2 uppercase font-bold">Opinia Google (2 mies. temu)</p>
+                            <div class="review-content text-sm leading-relaxed italic" id="rev3">
+                                Piekarnik naprawiony błyskawicznie, mimo że inni fachowcy rozkładali ręce. Pan Rafał to świetny specjalista, bardzo rzetelny i pomocny. Ceny bardzo przystępne. Zdecydowanie polecam! Wszystko działa bez zarzutu.
+                            </div>
+                            <button onclick="toggleReview('rev3', this)" class="text-red-600 font-black text-[10px] uppercase mt-2 border-b border-red-200">Rozwiń +</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 bg-gray-100 text-center">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="bg-white p-8 md:p-12 rounded-3xl shadow-2xl border-t-8 border-red-600 border-b-2 border-green-600">
+                <div class="font-black text-2xl mb-8 italic tracking-tighter uppercase text-green-900">
+                    Rafał Baran <span class="text-red-600">LUBLINSERWIS</span> <span class="text-green-800">AGD</span>
+                </div>
+                <div class="flex flex-col md:flex-row justify-center items-center gap-6 md:gap-16 mb-10">
+                    <a href="tel:519865450" class="text-4xl md:text-5xl font-black text-red-600 tracking-tighter hover:scale-105 transition">
+                        <i class="fas fa-phone-alt mr-2"></i>519 865 450
+                    </a>
+                    <a href="mailto:agdtech99@gmail.com" class="text-xl md:text-2xl font-bold text-green-800 hover:text-red-600 transition">
+                        <i class="fas fa-envelope mr-2"></i>agdtech99@gmail.com
+                    </a>
+                </div>
+                
+                <h4 class="font-black uppercase text-green-900 mb-6 tracking-widest border-b pb-2">Obsługiwane dzielnice Lublina:</h4>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-2 gap-y-3 text-[10px] font-black uppercase text-slate-700 tracking-tight">
+                    <span>Abramowice</span><span>Bronowice</span><span>Czechów Płd.</span><span>Czechów Płn.</span>
+                    <span>Czuby Płd.</span><span>Czuby Płn.</span><span>Dziesiąta</span><span>Felin</span>
+                    <span>Głusk</span><span>Hajdów-Zadębie</span><span>Kalinowszczyzna</span><span>Konstantynów</span>
+                    <span>Kośminek</span><span>Ponikwoda</span><span>Rury</span><span>Sławin</span>
+                    <span>Sławinek</span><span>Stare Miasto</span><span>Szerokie</span><span>Śródmieście</span>
+                    <span>Tatary</span><span>Węglin Płd.</span><span>Węglin Płn.</span><span>Wieniawa</span>
+                    <span>Wrotków</span><span>Za Cukrownią</span><span>Zemborzyce</span>
+                </div>
+                <p class="mt-8 text-red-600 font-black uppercase italic tracking-tighter">Oraz wszystkie okoliczne miejscowości powiatu lubelskiego!</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-3xl font-black text-green-900 mb-12 uppercase text-center underline decoration-red-600 underline-offset-8">Sekcja FAQ – Serwis AGD Lublin</h2>
+            <div class="space-y-8">
+                <div class="border-b-2 border-gray-100 pb-6">
+                    <h3 class="font-black text-green-800 uppercase mb-3">1. W jakich miejscowościach i dzielnicach Lublina świadczony jest serwis?</h3>
+                    <p class="text-base leading-relaxed text-gray-700">Dojazd do klienta realizuję na terenie całego Lublina (m.in. Czuby, LSM, Czechów, Felin, Sławin, Węglin) oraz w okolicznych miejscowościach, takich jak: Świdnik, Kraśnik, Niedrzwica Duża, Bychawa, Konopnica, Wilkołaz i pobliskie miejscowości w powiecie lubelskim.</p>
+                </div>
+                <div class="border-b-2 border-gray-100 pb-6">
+                    <h3 class="font-black text-green-800 uppercase mb-3">2. Czy montaż płyty indukcyjnej potwierdzany jest wpisem do karty gwarancyjnej?</h3>
+                    <p class="text-base leading-relaxed text-gray-700">Tak. Posiadam uprawnienia elektryczne SEP, które są niezbędne do prawidłowego i bezpiecznego podłączenia urządzeń elektrycznych. Po poprawnym zainstalowaniu płyty indukcyjnej lub piekarnika, podbijam kartę gwarancyjną pieczątką uprawnionego instalatora, co jest warunkiem zachowania gwarancji producenta.</p>
+                </div>
+                <div class="border-b-2 border-gray-100 pb-6">
+                    <h3 class="font-black text-green-800 uppercase mb-3">3. Jakie marki urządzeń AGD naprawiacie?</h3>
+                    <p class="text-base leading-relaxed text-gray-700">Specjalizuję się w naprawie sprzętu większości popularnych marek dostępnych na polskim rynku, w tym: Beko, Whirlpool, Amica, Samsung, Bosch, Electrolux, Indesit oraz LG. Naprawiam zarówno urządzenia wolnostojące, jak i te przeznaczone do zabudowy.</p>
+                </div>
+                <div class="border-b-2 border-gray-100 pb-6">
+                    <h3 class="font-black text-green-800 uppercase mb-3">4. Ile kosztuje dojazd i diagnoza usterki?</h3>
+                    <p class="text-base leading-relaxed text-gray-700">Koszt diagnozy jest ustalany indywidualnie w zależności od lokalizacji klienta. W przypadku zdecydowania się na naprawę urządzenia, koszt dojazdu oraz diagnozy jest zazwyczaj wliczony w całkowitą cenę usługi serwisowej.</p>
+                </div>
+                <div class="border-b-2 border-gray-100 pb-6">
+                    <h3 class="font-black text-green-800 uppercase mb-3">5. Czy naprawa pralki lub zmywarki odbywa się na miejscu u klienta?</h3>
+                    <p class="text-base leading-relaxed text-gray-700">Tak, zdecydowaną większość usterek, takich jak wymiana grzałki, pompy, uszczelki czy naprawa łożysk, wykonuję bezpośrednio w domu klienta. Dzięki temu oszczędzają Państwo czas i unikają problemów z transportem ciężkiego sprzętu do warsztatu.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-green-950 text-white py-8 text-center uppercase text-[10px] font-bold">
+        © 2026 Rafał Baran. SERWIS MOBILNY LUBLIN. WSZYSTKIE PRAWA ZASTRZEŻONE.
+    </footer>
+
+    <script>
+        function toggleReview(id, btn) {
+            const content = document.getElementById(id);
+            content.classList.toggle('expanded');
+            btn.innerText = content.classList.contains('expanded') ? 'Zwiń -' : 'Rozwiń +';
+        }
+    </script>
+</body>
+</html>
